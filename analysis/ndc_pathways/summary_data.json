@@ -1,0 +1,503 @@
+{
+ "subtitle": "Climate-futures Discussion #12 · FABLE Calculator FABLEPAKUP51 · all pathways rerun on one clean Current Trends baseline · 1 December 2026",
+ "ndc_targets": [
+  [
+   "2021 Updated NDC",
+   "50% cut in projected emissions",
+   "BAU",
+   "2030",
+   "15%",
+   "35% (with international finance)"
+  ],
+  [
+   "NDC 3.0 (2025)",
+   "50% cut in projected emissions",
+   "BAU",
+   "2035",
+   "17%",
+   "33% (with international finance)"
+  ]
+ ],
+ "bands": [
+  [
+   "Conditional (≥50%)",
+   "Cut of 50% or more: the full NDC ambition, which needs international finance."
+  ],
+  [
+   "Unconditional NDC 3.0 (≥17%)",
+   "Cut of 17% or more: meets the domestic share in NDC 3.0 (and the 15% in the 2021 NDC)."
+  ],
+  [
+   "Unconditional 2021 (≥15%)",
+   "Cut of 15–17%: meets the 2021 NDC domestic share, not NDC 3.0."
+  ],
+  [
+   "Below NDC share",
+   "Cut, but less than 15%."
+  ],
+  [
+   "Above BAU",
+   "Emissions higher than Current Trends."
+  ]
+ ],
+ "notes": [
+  "Current Trends = BAU proxy: 205.31 Mt CO₂e in 2030, 244.63 Mt in 2050 (AR6 GWP). Every Δ in this handout is measured against it.",
+  "The NDC shares are economy-wide; here they are applied to AFOLU emissions, as in class. The 2030 check uses the 2021 NDC year, the 2035 check uses NDC 3.0.",
+  "'Not stated' lever settings in a group's post were run at the Current Trends value.",
+  "Interactive version of every pathway: lums-wit.github.io/FABLE-explorer → Workbook tables → NDC → Assessment."
+ ],
+ "ct_points": [
+  "AFOLU emissions are flat to 2030 (209 Mt in 2020, 205 Mt in 2030) and then rise to 245 Mt by 2050 (+19%).",
+  "Livestock dominates (~152 Mt; enteric and manure CH₄ = 133 Mt). Crops rise from 36 to 54 Mt: rice CH₄ nearly doubles (12.7 → 23.8 Mt) as rice area grows from 3.6 to 6.7 Mha. Land-use change grows from 15 to 38 Mt (deforestation 18 Mt, soil carbon 11 Mt).",
+  "Land to 2050: forest falls from 4.0 to 1.5 Mha (−62%), cropland rises from 31.7 to 35.7 Mha, pasture stays near 4.8 Mha, urban area quadruples.",
+  "The model covers 58 crops. Largest harvested area: 2020 wheat, rice, maize, sugarcane, peas; 2050 wheat, rice, sugarcane, maize, rapeseed. Model cotton area (0.6 Mha) is far below FAO (~2 Mha).",
+  "Food: about 2208 kcal per person per day and 38% undernourished in 2050."
+ ],
+ "formula_points": [
+  "TotalCO2e = agricultural emissions (livestock + crops) + land-use CO₂.",
+  "Livestock CH₄ = herd × (enteric CH₄ per head + manure CH₄ per head). The per-head factors stay at 2020 FAO values, so only herd size can change. Herd = production ÷ productivity per animal: livestock productivity (S7) and demand (diet, exports) are the only things that move it.",
+  "Crop N₂O = synthetic fertiliser N + manure N on soils + crop residues + energy, each scaling with crop production and area (crop yields, diet, trade). Farming practice (S21) acts on soil carbon, not on N₂O."
+ ],
+ "results_intro": "Shading follows the 2035 NDC check. 'Undernourished' is the prevalence of undernourishment in 2050 (Current Trends 38.1%).",
+ "results": [
+  [
+   "Current Trends",
+   "205.3",
+   "+0.0%",
+   "+0.0%",
+   "+0.0%",
+   "Baseline (BAU)",
+   "Baseline (BAU)",
+   "38.1%",
+   "none"
+  ],
+  [
+   "NDC_Ideal_LandCrops",
+   "184.0",
+   "−10.4%",
+   "−14.7%",
+   "−32.9%",
+   "Below NDC share",
+   "Below NDC share",
+   "38.2%",
+   "none"
+  ],
+  [
+   "NDC_Ideal_Unconditional",
+   "159.6",
+   "−22.2%",
+   "−29.3%",
+   "−53.2%",
+   "Unconditional NDC 3.0 (≥17%)",
+   "Unconditional NDC 3.0 (≥17%)",
+   "37.9%",
+   "none"
+  ],
+  [
+   "NDC_Ideal_TradeBalanced",
+   "160.7",
+   "−21.7%",
+   "−28.8%",
+   "−53.1%",
+   "Unconditional NDC 3.0 (≥17%)",
+   "Unconditional NDC 3.0 (≥17%)",
+   "37.9%",
+   "none"
+  ],
+  [
+   "NDC_HEHM",
+   "165.0",
+   "−19.6%",
+   "−25.8%",
+   "−36.3%",
+   "Unconditional NDC 3.0 (≥17%)",
+   "Unconditional NDC 3.0 (≥17%)",
+   "37.9%",
+   "none"
+  ],
+  [
+   "NDC_KK",
+   "164.2",
+   "−20.0%",
+   "−26.1%",
+   "−36.1%",
+   "Unconditional NDC 3.0 (≥17%)",
+   "Unconditional NDC 3.0 (≥17%)",
+   "37.9%",
+   "water +10%"
+  ],
+  [
+   "NDC_AU",
+   "160.3",
+   "−21.9%",
+   "−29.0%",
+   "−53.4%",
+   "Unconditional NDC 3.0 (≥17%)",
+   "Unconditional NDC 3.0 (≥17%)",
+   "37.9%",
+   "none"
+  ],
+  [
+   "NDC_ZS",
+   "184.0",
+   "−10.4%",
+   "−14.7%",
+   "−32.9%",
+   "Below NDC share",
+   "Below NDC share",
+   "38.2%",
+   "none"
+  ],
+  [
+   "NDC_AIWR",
+   "184.0",
+   "−10.4%",
+   "−14.7%",
+   "−32.9%",
+   "Below NDC share",
+   "Below NDC share",
+   "38.2%",
+   "none"
+  ],
+  [
+   "NDC_THH",
+   "185.1",
+   "−9.9%",
+   "−14.0%",
+   "−31.5%",
+   "Below NDC share",
+   "Below NDC share",
+   "38.2%",
+   "none"
+  ],
+  [
+   "NDC_AA",
+   "199.6",
+   "−2.8%",
+   "−9.4%",
+   "−33.0%",
+   "Below NDC share",
+   "Below NDC share",
+   "38.2%",
+   "water +17%; cropland +9%"
+  ],
+  [
+   "NDC_ZAM",
+   "200.6",
+   "−2.3%",
+   "−8.4%",
+   "−31.6%",
+   "Below NDC share",
+   "Below NDC share",
+   "38.2%",
+   "water +17%; cropland +9%"
+  ],
+  [
+   "NDC_MISI",
+   "201.1",
+   "−2.0%",
+   "−7.5%",
+   "−28.8%",
+   "Below NDC share",
+   "Below NDC share",
+   "38.2%",
+   "water +17%; cropland +9%"
+  ],
+  [
+   "NDC_AMHA",
+   "187.8",
+   "−8.5%",
+   "−15.2%",
+   "−29.6%",
+   "Below NDC share",
+   "Unconditional 2021 (≥15%)",
+   "41.0%",
+   "undernourishment +2.9 pp"
+  ],
+  [
+   "NDC_ARZ",
+   "191.9",
+   "−6.5%",
+   "−9.8%",
+   "−13.2%",
+   "Below NDC share",
+   "Below NDC share",
+   "38.1%",
+   "none"
+  ],
+  [
+   "NDC_TSAM",
+   "196.0",
+   "−4.5%",
+   "−6.5%",
+   "−3.0%",
+   "Below NDC share",
+   "Below NDC share",
+   "37.9%",
+   "none"
+  ],
+  [
+   "NDC_HKYA",
+   "205.1",
+   "−0.1%",
+   "−1.0%",
+   "−11.8%",
+   "Below NDC share",
+   "Below NDC share",
+   "37.9%",
+   "none"
+  ],
+  [
+   "NDC_RMI",
+   "204.7",
+   "−0.3%",
+   "−1.5%",
+   "+0.8%",
+   "Below NDC share",
+   "Below NDC share",
+   "37.9%",
+   "2050 above BAU"
+  ],
+  [
+   "NDC_CLASS",
+   "184.0",
+   "−10.4%",
+   "−14.7%",
+   "−32.9%",
+   "Below NDC share",
+   "Below NDC share",
+   "38.2%",
+   "none"
+  ]
+ ],
+ "ideal_names": [
+  "NDC_Ideal_LandCrops",
+  "NDC_Ideal_Unconditional",
+  "NDC_Ideal_TradeBalanced"
+ ],
+ "ideal_intro": "Built from single-lever tests: keep every lever that cuts emissions without hurting food, water, land or trade, and drop the ones that do. Cells that differ from the Current Trends column are the changes. NDC_Ideal_LandCrops gives the same result as the class consensus (NDC_CLASS).",
+ "ideal_levers": [
+  [
+   "No deforestation",
+   "Land",
+   "FreeExpansion",
+   "NoDefor2030",
+   "NoDefor2030",
+   "NoDefor2030"
+  ],
+  [
+   "Protected areas",
+   "ProtectedAreas",
+   "NoChange",
+   "NDC",
+   "NDC",
+   "NDC"
+  ],
+  [
+   "Tree planting",
+   "Afforestation",
+   "NoAffor",
+   "BonnChallenge",
+   "BonnChallenge",
+   "BonnChallenge"
+  ],
+  [
+   "Livestock methane",
+   "Livestock",
+   "BAUGrowth",
+   "BAUGrowth",
+   "HighGrowth",
+   "HighGrowth"
+  ],
+  [
+   "Stocking density",
+   "LivestockDensity",
+   "NoGrowth",
+   "NoGrowth",
+   "NoGrowth",
+   "NoGrowth"
+  ],
+  [
+   "Crop yields",
+   "Crop",
+   "LowGrowth",
+   "HighGrowth",
+   "HighGrowth",
+   "HighGrowth"
+  ],
+  [
+   "Farming practices",
+   "AgPractice",
+   "NoChange",
+   "Mixed",
+   "Mixed",
+   "Mixed"
+  ],
+  [
+   "Rice methane (AWD)",
+   "S23",
+   "NoGrowth",
+   "HighGrowth",
+   "HighGrowth",
+   "HighGrowth"
+  ],
+  [
+   "Irrigation",
+   "IrrArea",
+   "LowGrowth",
+   "LowGrowth",
+   "LowGrowth",
+   "LowGrowth"
+  ],
+  [
+   "Post-harvest loss",
+   "PostHarvestLoss",
+   "NoChange",
+   "Reduced",
+   "Reduced",
+   "Reduced"
+  ],
+  [
+   "Food waste",
+   "Foodloss",
+   "Current",
+   "Reduced",
+   "Reduced",
+   "Reduced"
+  ],
+  [
+   "Diet",
+   "Diet",
+   "NoChange",
+   "NoChange",
+   "NoChange",
+   "NoChange"
+  ],
+  [
+   "Imports",
+   "Imports",
+   "I2",
+   "I2",
+   "I2",
+   "I3"
+  ]
+ ],
+ "ideal_points": [
+  "NDC_Ideal_LandCrops: −10.4% in 2030, −14.7% in 2035. Land, crop, rice and loss measures alone fall short of the 15–17% share: without livestock, the NDC is out of reach.",
+  "NDC_Ideal_Unconditional: adds HighGrowth livestock productivity. −22.2% in 2030, −29.3% in 2035, −53.2% in 2050. Meets both unconditional shares and passes the 50% mark by 2050, with less irrigation water (−4.6%), less cropland (−7.7%) and more forest than Current Trends.",
+  "NDC_Ideal_TradeBalanced: adds higher imports (I3). Keeps the NDC cut (−21.7% in 2030) and cuts the agri-food trade deficit by about 60% vs Current Trends.",
+  "None of the three reaches the 50% conditional cut by 2030 or 2035. In this model the only levers that go further are halting all cropland expansion (undernourishment +27 percentage points) or a diet shift, so the conditional target is a food-security question as much as a finance one.",
+  "None of the NDC levers lowers undernourishment (stays ~38%). The only lever that does is a richer diet (FatDiet: 10% undernourished), and it pushes 2030 emissions 10% above Current Trends."
+ ],
+ "lessons": [
+  "Livestock productivity is the decisive lever: all three student pathways that clear the unconditional share (AU, HEHM, KK) use HighGrowth livestock. Groups that kept livestock at BAU could not get past about −10% in 2030.",
+  "Crop productivity (HighGrowth) cuts emissions and also saves water and cropland; MiddleGrowth leaves cropland 9% and irrigation water 17% above Current Trends.",
+  "Rice AWD at HighGrowth is worth about −12 Mt by 2050 and was often left off.",
+  "Diet and irrigation were rarely tested. Diet shifts (EAT-Lancet) cut land and water but raise undernourishment; irrigation NoGrowth raises emissions."
+ ],
+ "caveats": [
+  "MethReduc (S7) is broken: the livestock productivity table has no MethReduc rows, so productivity falls toward zero, herds grow and livestock CH₄ rises by about 37–50 Mt. Use HighGrowth instead.",
+  "No lever changes methane per animal (feed additives, breeding, manure management), so methane-targeted NDC measures cannot be represented.",
+  "10bn Tree Tsunami, Net-Zero afforestation and both protected-area options have no effect on emissions in this workbook; Bonn Challenge is small (−3 Mt by 2050).",
+  "Food waste (S4) changes demand but not AFOLU emissions, which is why NDC_ZS and NDC_AIWR give identical results.",
+  "'Land: NoExpansion' gives the biggest single cut (−74 Mt by 2050) but raises undernourishment by 27 percentage points."
+ ],
+ "feedback": [
+  [
+   "NDC_HEHM",
+   "Clears the unconditional 2030 share (−19.6%) on the common baseline. HighGrowth livestock cuts livestock CH₄ from 133 to 85 Mt, the biggest single lever. Irrigation water falls 10% vs CT.",
+   "AWD left at NoGrowth, so rice CH₄ stays at 23 Mt; HighGrowth AWD would add roughly −12 Mt by 2050. The 2050 cut (−36%) is shallower than 2030 suggests.",
+   "Is HighGrowth livestock productivity (fewer animals per litre of milk) realistic for Pakistan's smallholder herds, and what would it take?"
+  ],
+  [
+   "NDC_KK",
+   "Model run reaches −20.0% in 2030, above the unconditional share, using HighGrowth livestock and no deforestation.",
+   "Exact settings were not posted; AWD, ruminant density, crop productivity and diet were filled with Current Trends values. Your reported 190 Mt differs from the model's 164 Mt, so the posted row and the run you did probably differ. HighGrowth irrigation raises blue water 10% above CT.",
+   "Which lever settings did you actually use? Post the PATHWAYS row so the run can be reproduced."
+  ],
+  [
+   "NDC_AU",
+   "No combined result was posted, but the model run of your row is the deepest cut in the class: −21.9% in 2030, −29% in 2035 and −53% in 2050, past the 50% conditional mark by 2050. It is the only row that combines HighGrowth livestock, HighGrowth crops and HighGrowth AWD.",
+   "Diet left unchanged. The combined result was never checked against your single-lever table.",
+   "Your single levers add to more than the combined cut. Which levers overlap, and why?"
+  ],
+  [
+   "NDC_ZS",
+   "Clean, complete row; reproduces exactly (184.0 / 164.2 Mt). HighGrowth crops and HighGrowth AWD both pull in the right direction.",
+   "Livestock left at BAUGrowth, so the largest source (livestock CH₄, 129 Mt in 2050) is untouched. That is why 2030 stays at −10.4%, below the 15–17% share.",
+   "Which target should we compare against: the 2021 NDC (2030) or NDC 3.0 (2035)? Against NDC 3.0 you reach −14.7% in 2035."
+  ],
+  [
+   "NDC_AIWR",
+   "Reproduces (184.0 / 164.2 Mt). The good question on why the combined cut is smaller than the sum of single levers.",
+   "Results identical to NDC_ZS: this is a model feature, not your error. The food-waste lever (S4) changes demand but not AFOLU emissions in this workbook. Livestock left at BAUGrowth.",
+   "If food-waste reduction does not lower emissions in FABLE, what does it buy for Pakistan (food security, land, water)?"
+  ],
+  [
+   "NDC_THH",
+   "Complete row; reproduces (185.1 / 167.6 Mt). Clear breakdown of 2050 sources.",
+   "Livestock left at BAUGrowth, so 2030 is −9.9%. 10bn Tree Tsunami and NDC protected areas show little or no effect in this workbook; check the scenario definitions before reading that as a policy result.",
+   "How much forest area does the 10bn Tree Tsunami add by 2030 in the model, compared with the government's claimed area?"
+  ],
+  [
+   "NDC_AA",
+   "Clean single-lever work; reproduces exactly (199.6 / 163.8 Mt). Correctly dropped MethReduc and flagged it as a possible bug (confirmed, see notes).",
+   "2030 cut only −2.8%. MiddleGrowth crops leave cropland 9% and blue water 17% above CT; livestock at BAUGrowth.",
+   "Why does a pathway with a −33% cut in 2050 do so little by 2030? What is slow in the model?"
+  ],
+  [
+   "NDC_ZAM",
+   "Best trade-off reporting: blue water +16.5%, cropland moving into natural land, undernourishment near 38%. Model confirms these.",
+   "2030 cut −2.3%. Food waste, diet and ruminant density were not stated (filled with CT). Livestock at BAUGrowth.",
+   "Your per-animal methane question: the model has no per-animal CH₄ lever. What instrument would you add to the NDC?"
+  ],
+  [
+   "NDC_MISI",
+   "Reported the irrigation water trade-off (+16.5%, confirmed). Raised the livestock methane target question.",
+   "AWD and trade settings were not stated (filled with CT); crop CH₄ is the highest in the class (31 Mt vs 23.8 CT) with AWD not set. 2030 cut −2.0%.",
+   "Should the next NDC carry a separate livestock methane target? What would it be in Mt?"
+  ],
+  [
+   "NDC_AMHA",
+   "Only group to test diet and trade, and rightly treated them as supplementary. This row cuts irrigation water 29% and cropland 15% vs CT, the largest land and water savings in the class.",
+   "Model run (no results were posted): −8.5% in 2030. The EAT-Lancet diet lowers supply to 2,159 kcal and raises undernourishment from 38% to 41%. Trade adjustment and urban expansion were changed from CT without a reason.",
+   "Can a diet shift be part of an AFOLU NDC when a third of Pakistanis are already undernourished?"
+  ],
+  [
+   "NDC_ARZ",
+   "Good source attribution (livestock CH₄ ≈ 64%, fertiliser N₂O ≈ 18%) and a well-posed enteric fermentation question.",
+   "Only three levers set; the rest run at CT, so the model gives −6.5% in 2030 and −13% in 2050.",
+   "Given your own attribution, which lever addresses the 64%?"
+  ],
+  [
+   "NDC_TSAM",
+   "Asked the right question about cutting methane without hurting milk output.",
+   "MethReduc is broken in this workbook (see notes) and NoGrowth irrigation raises emissions. The model run gives only −4.5% in 2030 and −3% in 2050. With HighGrowth livestock instead, this row would be much deeper.",
+   "Rerun with HighGrowth livestock and LowGrowth irrigation. How far does it move?"
+  ],
+  [
+   "NDC_HKYA",
+   "Ambitious framing and a good smallholder finance question.",
+   "On the common Current Trends baseline (205.3 / 244.6 Mt) your row gives 205.1 / 215.9 Mt (−0.1% / −12%), not 133.5 / 88.2. Your file's baseline was 185.9 / 213.1, so it had been modified. MethReduc and NoGrowth irrigation both raise emissions.",
+   "Re-download the workbook, rerun from Current Trends, and swap MethReduc for HighGrowth."
+  ],
+  [
+   "NDC_RMI",
+   "Excellent diagnosis that levers compete for the same land margin. Reproduces (204.7 / 246.5 Mt).",
+   "MethReduc kept in the final row adds about 37 Mt of livestock CH₄, so the pathway ends above Current Trends in 2050 (+0.8%). Diet, trade and density not stated (filled with CT).",
+   "Useful as the diagnostic run that shows the MethReduc bug. What changes with HighGrowth instead?"
+  ],
+  [
+   "NDC_CLASS",
+   "Modal choice per lever across posted rows. Identical results to NDC_ZS/AIWR (food waste has no GHG effect).",
+   "The class's typical choice keeps livestock at BAUGrowth and falls short of the unconditional share (−10.4% in 2030, −14.7% in 2035).",
+   "What single change to the class consensus closes the gap to 15–17%? (Answer from the model: livestock HighGrowth.)"
+  ]
+ ],
+ "questions": [
+  "Every pathway that meets the NDC relies on HighGrowth livestock productivity. Is that credible for Pakistan's smallholder herds, and what policy would deliver it?",
+  "No pathway reaches the 50% conditional cut by 2030 without hurting food security. What should international finance pay for?",
+  "Undernourishment stays near 38% in every NDC pathway. Should Pakistan's AFOLU NDC carry a food-security safeguard?",
+  "FABLE cannot represent methane per animal. What would you add to the model to represent the livestock measures in the NDC?"
+ ]
+}

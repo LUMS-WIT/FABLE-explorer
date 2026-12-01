@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# FABLE run outputs (large, generated)
+exports/
+all_pathways_run_*/
+plotly_batch/
+plotly_curated/
+plotly_dashboard/
+plotly_deviation/
+scenario_deviation_analysis/
+scenario_deviation_summary.csv
+
+# Workbooks — place your .xlsx/.xlsm file in workbooks/ but do not commit it
+workbooks/*.xlsx
+workbooks/*.xlsm
+
+# Excel temp files
+~$*.xlsx
+~$*.xlsm
+~$*.xls
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets / env
+.env
+*.env
+
+# Node / viewer build
+node_modules/
+viewer/dist/
+viewer/.vite/
+*.tsbuildinfo
+
+# Generated compute artifacts (bundle.json is committed under viewer/public/data
+# only when intentionally refreshed; gate.json never is)
+gate.json
+
