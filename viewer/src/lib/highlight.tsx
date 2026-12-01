@@ -1,10 +1,10 @@
 // Which pathways get a colour. Small runs: every pathway, in workbook order.
-// Large runs (ensembles): up to seven chosen pathways; the rest are drawn as a
-// grey distribution. A pathway keeps its colour for as long as it stays chosen.
+// Large runs (ensembles): up to MAX_SLOTS chosen pathways; the rest are drawn
+// as a grey distribution. A pathway keeps its colour for as long as it stays chosen.
 
 import { createContext, useContext } from "react";
 import { IamcIndex, extremes, isEnsemble } from "./iamc";
-import { MAX_SLOTS, seriesColor } from "./theme";
+import { MAX_SLOTS, OTHER_SLOT, seriesColor } from "./theme";
 
 export interface Highlight {
   list: string[];
@@ -16,7 +16,7 @@ export interface Highlight {
 export const HighlightContext = createContext<Highlight>({
   list: [],
   set: () => {},
-  colorOf: () => seriesColor(99),
+  colorOf: () => seriesColor(OTHER_SLOT),
   has: () => false,
 });
 
@@ -29,10 +29,12 @@ export function makeHighlight(list: string[], set: (l: string[]) => void): Highl
   return {
     list,
     set,
-    colorOf: (s) => seriesColor(pos.has(s) ? pos.get(s)! : 99),
+    colorOf: (s) => seriesColor(pos.has(s) ? pos.get(s)! : OTHER_SLOT),
     has: (s) => pos.has(s),
   };
 }
+
+const DEFAULT_PICKS = 7;
 
 /** Default choice: the baseline plus the pathways at the ends of the headline indicators. */
 export function defaultHighlight(ix: IamcIndex): string[] {
@@ -40,7 +42,7 @@ export function defaultHighlight(ix: IamcIndex): string[] {
   const year = ix.years[ix.years.length - 1];
   const picks = [ix.baseline];
   const add = (s?: string) => {
-    if (s && !picks.includes(s) && picks.length < MAX_SLOTS) picks.push(s);
+    if (s && !picks.includes(s) && picks.length < DEFAULT_PICKS) picks.push(s);
   };
   const has = (v: string) => ix.unit.has(v);
   if (has("Emissions|Kyoto Gases|AFOLU")) {

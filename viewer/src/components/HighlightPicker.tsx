@@ -1,4 +1,4 @@
-// Large runs: choose up to seven pathways to colour; the rest stay grey.
+// Large runs: choose up to MAX_SLOTS pathways to colour; the rest stay grey.
 
 import { useState } from "react";
 import { IamcIndex, extremes, isEnsemble } from "../lib/iamc";

@@ -38,6 +38,53 @@ SETTING_LEVERS = {"BaseYear", "GWP", "Price"}
 PATHWAY_SHEET = "PATHWAYS selection"
 PATHWAY_TABLE = "PathwaysSelection"
 LEVERS_FILE = "pathway_levers.csv"  # written into every run directory
+SCENARIO_SHEET = "SCENARIOS selection"
+
+
+def _scenario_table_options(wb, code: str, workbook_path=None) -> List[object]:
+    """Options for a lever with no drop-down list (e.g. S23 AWD).
+
+    Each lever has a table on 'SCENARIOS selection' whose first column flags
+    the selected row with INDEX(PathwaysSelection[<code>], ...); the second
+    column holds the option names. ``wb`` may be loaded data_only, so the
+    formulas are read from ``workbook_path`` (that one sheet, read-only).
+    """
+    from openpyxl import load_workbook
+    from openpyxl.utils.cell import range_boundaries
+
+    if SCENARIO_SHEET not in wb.sheetnames or workbook_path is None:
+        return []
+    needle = f"pathwaysselection[{code}]".lower()
+    rows_hit = set()
+    fwb = load_workbook(workbook_path, read_only=True, data_only=False)
+    try:
+        for row in fwb[SCENARIO_SHEET].iter_rows(min_col=1, max_col=1):
+            c = row[0]
+            v = getattr(c, "value", None)
+            if isinstance(v, str) and needle in v.lower().replace(" ", ""):
+                rows_hit.add(c.row)
+    finally:
+        fwb.close()
+    if not rows_hit:
+        return []
+    ws = wb[SCENARIO_SHEET]
+    for tbl in ws.tables.values():
+        ref = tbl if isinstance(tbl, str) else tbl.ref
+        c0, r0, c1, r1 = range_boundaries(ref)
+        if any(r0 < r <= r1 for r in rows_hit):
+            vals = [_coerce(ws.cell(r, c0 + 1).value) for r in range(r0 + 1, r1 + 1)]
+            return [v for v in vals if v not in (None, "")]
+    return []
+    ws = wb[SCENARIO_SHEET]
+    needle = f"pathwaysselection[{code}]".lower()
+    for tbl in ws.tables.values():
+        ref = tbl if isinstance(tbl, str) else tbl.ref
+        c0, r0, c1, r1 = range_boundaries(ref)
+        flag = ws.cell(r0 + 1, c0).value
+        if isinstance(flag, str) and needle in flag.lower().replace(" ", ""):
+            vals = [_coerce(ws.cell(r, c0 + 1).value) for r in range(r0 + 1, r1 + 1)]
+            return [v for v in vals if v not in (None, "")]
+    return []
 
 
 @dataclass
@@ -200,6 +247,10 @@ def read_pathway_table(workbook_path: Path, wb=None) -> PathwayTable:
         # free-text levers: allowed options = what the workbook already uses
         df = pd.DataFrame(rows, columns=["PATHWAY", *[lv.key for lv in levers]])
         for lv in levers:
+            if not lv.options:
+                lv.options = _scenario_table_options(wb, lv.code, workbook_path)
+                if lv.options:
+                    lv.source = "scenario table on " + SCENARIO_SHEET
             if not lv.options:
                 lv.options = [v for v in dict.fromkeys(df[lv.key].tolist()) if v is not None]
                 lv.source = lv.source or "values used in the workbook"

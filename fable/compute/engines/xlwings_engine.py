@@ -171,7 +171,14 @@ def _run_shard(
     manifest: List[dict] = []
 
     # private workbook copy so multiple processes never fight over one file handle
-    tmp_dir = Path(tempfile.mkdtemp(prefix="fable_wb_"))
+    # macOS Excel is sandboxed and cannot open files under /private/var/folders
+    # (AppleScript error -50); its own container is always readable.
+    tmp_parent = None
+    if sys.platform == "darwin":
+        cont = Path.home() / "Library/Containers/com.microsoft.Excel/Data"
+        if cont.is_dir():
+            tmp_parent = str(cont)
+    tmp_dir = Path(tempfile.mkdtemp(prefix="fable_wb_", dir=tmp_parent))
     wb_copy = tmp_dir / Path(workbook_str).name
     shutil.copy2(workbook_str, wb_copy)
 

@@ -5,23 +5,40 @@
 // surfaces: light adjacent CVD ΔE ≥ 11.6, normal-vision ≥ 20.6; dark CVD ≥ 8.9,
 // normal-vision ≥ 16.7. The navy is one step lighter than the IPCC value so it
 // does not read as black. Pathways keep their slot by position in the bundle,
-// so a colour never moves when others are hidden; past seven, use "Other".
+// so a colour never moves when others are hidden. Past the seven fixed slots,
+// colours are generated (golden-angle hue steps) so up to MAX_SLOTS pathways
+// each get a distinct colour; OTHER_SLOT (-1) is the "Other" grey.
 
 import { useEffect, useState } from "react";
 
 const LIGHT = ["#2e5f94", "#3a8a3f", "#f79420", "#00adcf", "#e71d25", "#8d5ba6", "#951b1e"];
 const DARK = ["#4f86c6", "#2a7a4a", "#d47811", "#0093b0", "#e5393f", "#a57bbd", "#c0504d"];
-export const MAX_SLOTS = LIGHT.length;
+export const FIXED_SLOTS = LIGHT.length;
+export const MAX_SLOTS = 30;
+export const OTHER_SLOT = -1;
 export const OTHER_GREY = { light: "#8c918f", dark: "#7b827f" };
+
+/** Generated colour for slot i >= FIXED_SLOTS: hue walks by the golden angle
+ * from a start that avoids the fixed hues; lightness alternates for contrast. */
+function generated(i: number, dark: boolean): string {
+  const k = i - FIXED_SLOTS;
+  const hue = (20 + k * 137.508) % 360;
+  const light = dark ? (k % 2 ? 62 : 52) : k % 2 ? 46 : 36;
+  const sat = k % 3 === 2 ? 55 : 68;
+  return `hsl(${hue.toFixed(1)}, ${sat}%, ${light}%)`;
+}
 
 export function isDark(): boolean {
   return typeof window !== "undefined" && !!window.matchMedia?.("(prefers-color-scheme: dark)").matches;
 }
 
-/** Slot colour for the i-th entity. Past seven it returns the "Other" grey. */
+/** Slot colour for the i-th entity: seven fixed colours, then generated ones.
+ * A negative index (OTHER_SLOT) returns the "Other" grey. */
 export function seriesColor(i: number): string {
-  const pal = isDark() ? DARK : LIGHT;
-  return i >= 0 && i < pal.length ? pal[i] : isDark() ? OTHER_GREY.dark : OTHER_GREY.light;
+  const dark = isDark();
+  const pal = dark ? DARK : LIGHT;
+  if (i < 0) return dark ? OTHER_GREY.dark : OTHER_GREY.light;
+  return i < pal.length ? pal[i] : generated(i, dark);
 }
 
 export function token(name: string, fallback: string): string {

@@ -33,8 +33,9 @@ export default function Guide({ bundle }: { bundle: Bundle | null }) {
             IAMC data need a bundle built with schema 1.1.0 or later.
           </li>
           <li>
-            Runs with more than seven pathways open in ensemble view. Grey shows every pathway; you
-            choose up to seven to colour, by name or with the quick picks (lowest emissions, most
+            Runs with up to 30 pathways show every pathway in its own colour. Larger runs open in
+            ensemble view: grey shows every pathway and you choose up to 30 to colour, by name or
+            with the quick picks (lowest emissions, most
             food and so on). Design runs also show which lever settings move each indicator.
           </li>
           <li>

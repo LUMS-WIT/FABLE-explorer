@@ -42,7 +42,8 @@ export interface IamcIndex {
 }
 
 /** Runs with more pathways than colour slots are shown as an ensemble. */
-export const ENSEMBLE_THRESHOLD = 7;
+// up to this many pathways, every one is drawn in its own colour
+export const ENSEMBLE_THRESHOLD = 30;
 export function isEnsemble(ix: IamcIndex): boolean {
   return ix.scenarios.length > ENSEMBLE_THRESHOLD;
 }

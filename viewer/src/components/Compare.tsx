@@ -23,7 +23,7 @@ import {
   value,
 } from "../lib/iamc";
 import { useHighlight } from "../lib/highlight";
-import { chartTheme, seriesColor } from "../lib/theme";
+import { OTHER_SLOT, chartTheme, seriesColor } from "../lib/theme";
 import Chart from "./Chart";
 import HighlightPicker from "./HighlightPicker";
 import NoIamc from "./NoIamc";
@@ -415,7 +415,7 @@ function Composition({ ix, scenarios, variable, parts, year }: {
   ix: IamcIndex; scenarios: string[]; variable: string; parts: string[]; year: number;
 }) {
   const unit = shortUnit(ix.unit.get(variable) ?? "");
-  // seven colour slots at most; fold the smallest parts into "Other"
+  // keep the stack readable: at most seven parts, smallest folded into "Other"
   const totals = parts.map((p) => ({
     p,
     t: scenarios.reduce((acc, s) => acc + Math.abs(value(ix, s, p, year) ?? 0), 0),
@@ -441,7 +441,7 @@ function Composition({ ix, scenarios, variable, parts, year }: {
       name: "Other",
       y: scen,
       x: scen.map((s) => folded.reduce((acc, p) => acc + (value(ix, s, p, year) ?? 0), 0)),
-      marker: { color: seriesColor(99), line: { color: t.surface, width: 2 } },
+      marker: { color: seriesColor(OTHER_SLOT), line: { color: t.surface, width: 2 } },
       hovertemplate: `%{y}<br>Other: %{x:,.3~r} ${unit}<extra></extra>`,
     } as Data);
   }
